@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acción Verde — Localidades</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Navbar: nombre + rol + botón salir -->
+  <header>
+    <h1>🌿 Acción Verde</h1>
+    <div id="navbar"></div>
+  </header>
+
+  <div class="container">
+    <h2>Localidades</h2>
+    <p style="color:#555;margin-bottom:16px">
+      Selecciona una localidad para ver sus parques.
+    </p>
+
+    <!-- Estado de carga -->
+    <p id="cargando" style="color:#888">Cargando localidades...</p>
+
+    <!-- Lista de localidades — renderizada por JS -->
+    <ul class="lista" id="lista"></ul>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/localidades.js"></script>
+  <script>
+    // Inicializar página (definido en localidades.js)
+    initLocalidades();
+  </script>
+</body>
+</html>

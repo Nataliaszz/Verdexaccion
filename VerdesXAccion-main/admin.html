@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acción Verde — Panel Admin</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>🌿 Acción Verde</h1>
+    <div id="navbar"></div>
+  </header>
+
+  <div class="container">
+
+    <div class="breadcrumb">
+      <a href="/localidades.html">← Inicio</a> › Panel de administrador
+    </div>
+
+    <h2>Panel de administrador</h2>
+
+    <!-- ══ SECCIÓN 1: Solicitudes pendientes ══ -->
+    <h3 style="margin-top:24px">
+      🏢 Solicitudes de convenio pendientes
+    </h3>
+    <p style="color:#555;font-size:0.9rem;margin-bottom:12px">
+      Revisa los datos antes de aprobar o rechazar cada organización.
+    </p>
+    <p id="cargando-pendientes" class="empty-msg">Cargando solicitudes...</p>
+    <ul class="lista" id="lista-pendientes"></ul>
+
+    <!-- ══ SECCIÓN 2: Todos los usuarios ══ -->
+    <h3 style="margin-top:32px">
+      👥 Gestión de usuarios
+    </h3>
+    <p style="color:#555;font-size:0.9rem;margin-bottom:12px">
+      Activa o desactiva cuentas de ciudadanos y convenios.
+    </p>
+    <p id="cargando-usuarios" class="empty-msg">Cargando usuarios...</p>
+    <ul class="lista" id="lista-usuarios"></ul>
+
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+  <script>
+    initAdmin();
+  </script>
+</body>
+</html>

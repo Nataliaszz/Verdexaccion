@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acción Verde — Registro</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <div class="auth-card" style="max-width:520px">
+    <h1>🌿 Acción Verde</h1>
+    <h2>Crear cuenta</h2>
+
+    <!-- Selector de tipo de cuenta -->
+    <label for="tipo">Tipo de cuenta</label>
+    <select id="tipo">
+      <option value="ciudadano">Ciudadano</option>
+      <option value="convenio">Representante de Convenio</option>
+    </select>
+
+    <form id="form-register">
+
+      <!-- Campos comunes -->
+      <fieldset style="border:1px solid #ccc;border-radius:6px;padding:14px;margin-bottom:14px">
+        <legend style="color:#2d6a4f;font-weight:bold;padding:0 6px">Datos personales</legend>
+
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" required>
+
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" required>
+
+        <label for="password">Contraseña (mín. 6 caracteres)</label>
+        <input type="password" id="password" required>
+      </fieldset>
+
+      <!-- Solo ciudadano -->
+      <fieldset id="campos-ciudadano"
+                style="border:1px solid #ccc;border-radius:6px;padding:14px;margin-bottom:14px">
+        <legend style="color:#2d6a4f;font-weight:bold;padding:0 6px">Información adicional</legend>
+
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" placeholder="Opcional">
+
+        <label for="fecha_nacimiento">Fecha de nacimiento</label>
+        <input type="date" id="fecha_nacimiento" max="2007-03-22"
+
+        <label for="localidad">Localidad de residencia</label>
+        <input type="text" id="localidad" placeholder="Ej. Usaquén">
+      </fieldset>
+
+      <!-- Solo convenio (oculto por defecto) -->
+      <fieldset id="campos-convenio"
+                style="border:1px solid #90caf9;border-radius:6px;padding:14px;margin-bottom:14px;display:none">
+        <legend style="color:#1565c0;font-weight:bold;padding:0 6px">Datos de la organización</legend>
+
+        <label for="nit">NIT</label>
+        <input type="text" id="nit">
+
+        <label for="razon_social">Razón social</label>
+        <input type="text" id="razon_social">
+
+        <label for="cargo">Cargo del representante</label>
+        <input type="text" id="cargo">
+
+        <label for="correo_corporativo">Correo corporativo</label>
+        <input type="email" id="correo_corporativo">
+      </fieldset>
+
+      <!-- Aceptar términos — obligatorio (Ley 1581/2012) -->
+      <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:14px">
+        <input type="checkbox" id="terminos" style="width:auto;margin:3px 0 0">
+        <span style="font-size:0.88rem">
+          Acepto la <a href="#">política de privacidad y tratamiento de datos</a>
+          (Ley 1581/2012)
+        </span>
+      </label>
+
+      <button type="submit" class="btn btn-verde" style="width:100%">Crear cuenta</button>
+    </form>
+
+    <div id="msg"></div>
+
+    <div class="links">
+      ¿Ya tienes cuenta? <a href="/login.html">Inicia sesión</a>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    // Inicializar lógica de registro (definida en auth.js)
+    initRegister();
+  </script>
+</body>
+</html>

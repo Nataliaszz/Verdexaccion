@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acción Verde — Parque</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    /* Estilos específicos de esta página */
+    .lista-item {
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fff;
+      list-style: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌿 Acción Verde</h1>
+    <div id="navbar"></div>
+  </header>
+
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="/localidades.html">Localidades</a> ›
+      <a href="/parques.html" id="bc-loc"></a> ›
+      <span id="bc-parque"></span>
+    </div>
+
+    <!-- Info del parque -->
+    <div class="parque-info" id="parque-info">
+      Cargando parque...
+    </div>
+
+    <!-- Tabs: Reportes / Voluntariados -->
+    <div class="tabs">
+      <div class="tab activo" onclick="mostrarTab('reportes', this)">
+        ⚠️ Reportes
+      </div>
+      <div class="tab" onclick="mostrarTab('voluntariados', this)">
+        🤝 Voluntariados
+      </div>
+    </div>
+
+    <!-- ══════ SECCIÓN: REPORTES ══════ -->
+    <div class="seccion activo" id="sec-reportes">
+
+      <!-- Botón nuevo reporte: solo ciudadano -->
+      <button id="btn-nuevo-reporte"
+              class="btn btn-verde"
+              style="display:none;margin-top:14px"
+              onclick="toggleForm('form-reporte')">
+        + Crear reporte
+      </button>
+
+      <!-- Formulario crear reporte (RF-09) -->
+      <div class="form-box" id="form-reporte">
+        <h3>Nuevo reporte</h3>
+
+        <div id="rep-msg"></div>
+
+        <label>Descripción del problema *</label>
+        <textarea id="rep-desc" rows="3"
+                  placeholder="Describe lo que observas en el parque..."></textarea>
+
+        <div class="row2">
+          <div>
+            <label>Categoría</label>
+            <select id="rep-cat">
+              <option value="basura">Basura acumulada</option>
+              <option value="vegetacion">Vegetación descuidada</option>
+              <option value="infraestructura">Infraestructura dañada</option>
+              <option value="contaminacion">Contaminación</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div>
+            <label>Intervención sugerida</label>
+            <select id="rep-int">
+              <option value="limpieza_manual">Limpieza manual</option>
+              <option value="limpieza_mecanica">Limpieza mecánica</option>
+              <option value="restauracion">Restauración ecológica</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Fotos (mín. 1 — máx. 3 — JPEG/PNG) *</label>
+        <input type="file" id="rep-fotos" accept="image/*" multiple>
+
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-verde" onclick="enviarReporte()">Enviar reporte</button>
+          <button class="btn btn-gris"  onclick="toggleForm('form-reporte')">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Lista de reportes -->
+      <p id="rep-cargando" class="empty-msg">Cargando reportes...</p>
+      <ul id="lista-reportes" style="padding:0;margin:0"></ul>
+
+    </div>
+
+    <!-- ══════ SECCIÓN: VOLUNTARIADOS ══════ -->
+    <div class="seccion" id="sec-voluntariados">
+
+      <!-- Botón nuevo voluntariado: solo convenio -->
+      <button id="btn-nuevo-vol"
+              class="btn btn-azul"
+              style="display:none;margin-top:14px"
+              onclick="toggleForm('form-vol')">
+        + Crear voluntariado
+      </button>
+
+      <!-- Formulario crear voluntariado (RF-14) -->
+      <div class="form-box azul" id="form-vol">
+        <h3 style="color:#1565c0">Nuevo voluntariado</h3>
+
+        <div id="vol-msg"></div>
+
+        <label>Título *</label>
+        <input type="text" id="vol-titulo">
+
+        <label>Descripción *</label>
+        <textarea id="vol-desc" rows="3"></textarea>
+
+        <div class="row2">
+          <div>
+            <label>Fecha *</label>
+            <input type="date" id="vol-fecha">
+          </div>
+          <div>
+            <label>Hora *</label>
+            <input type="time" id="vol-hora">
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label>Duración (horas)</label>
+            <input type="number" id="vol-dur" min="0.5" step="0.5" value="3">
+          </div>
+          <div>
+            <label>Cupos totales</label>
+            <input type="number" id="vol-cupos" min="1" value="20">
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label>Edad mínima</label>
+            <input type="number" id="vol-edad" min="13" value="13">
+          </div>
+          <div>
+            <label>Tipo de actividad</label>
+            <select id="vol-tipo">
+              <option value="limpieza_manual">Limpieza manual</option>
+              <option value="limpieza_mecanica">Limpieza mecánica</option>
+              <option value="restauracion">Restauración</option>
+              <option value="siembra">Siembra</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-azul" onclick="enviarVoluntariado()">Publicar</button>
+          <button class="btn btn-gris" onclick="toggleForm('form-vol')">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Lista de voluntariados -->
+      <p id="vol-cargando" class="empty-msg">Cargando voluntariados...</p>
+      <ul id="lista-vol" style="padding:0;margin:0"></ul>
+
+    </div>
+
+  </div><!-- /container -->
+
+  <script src="/js/api.js"></script>
+  <script src="/js/detalle.js"></script>
+  <script>
+    initDetalle();
+  </script>
+</body>
+</html>

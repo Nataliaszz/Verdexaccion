@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acción Verde — Parques</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>🌿 Acción Verde</h1>
+    <div id="navbar"></div>
+  </header>
+
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="/localidades.html">← Localidades</a>
+      › <span id="loc-nombre"></span>
+    </div>
+
+    <h2>Parques</h2>
+
+    <!-- Botón agregar parque: visible solo para convenio (JS lo muestra) -->
+    <button id="btn-agregar"
+            class="btn btn-azul"
+            style="display:none"
+            onclick="abrirModal()">
+      + Agregar parque
+    </button>
+
+    <p id="cargando" style="color:#888">Cargando parques...</p>
+
+    <!-- Lista de parques — renderizada por JS -->
+    <ul class="lista" id="lista"></ul>
+
+  </div>
+
+  <!-- ── Modal: agregar parque (RF-07, solo convenio) ── -->
+  <div id="modal"
+       style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+              background:rgba(0,0,0,0.5);z-index:10;align-items:center;justify-content:center">
+    <div style="background:#fff;max-width:460px;width:90%;border-radius:10px;padding:24px">
+
+      <h3 style="color:#1565c0;margin-bottom:16px">Agregar parque</h3>
+
+      <label>Nombre del parque *</label>
+      <input type="text" id="m-nombre" required>
+
+      <label>Descripción</label>
+      <textarea id="m-desc" rows="2"></textarea>
+
+      <label>Dirección</label>
+      <input type="text" id="m-dir" placeholder="Ej. Calle 88 #15-10">
+
+      <div class="row2">
+        <div>
+          <label>Latitud</label>
+          <input type="number" id="m-lat" step="any" placeholder="Ej. 4.6760">
+        </div>
+        <div>
+          <label>Longitud</label>
+          <input type="number" id="m-lng" step="any" placeholder="Ej. -74.0524">
+        </div>
+      </div>
+
+      <label>Tipo de área</label>
+      <select id="m-tipo">
+        <option value="parque_urbano">Parque urbano</option>
+        <option value="zona_verde">Zona verde</option>
+        <option value="bosque_urbano">Bosque urbano</option>
+        <option value="plaza">Plaza</option>
+        <option value="otro">Otro</option>
+      </select>
+
+      <div id="modal-msg"></div>
+
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn btn-azul"  onclick="guardarParque()">Guardar</button>
+        <button class="btn btn-gris"  onclick="cerrarModal()">Cancelar</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/parques.js"></script>
+  <script>
+    initParques();
+  </script>
+</body>
+</html>
